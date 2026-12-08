@@ -43,3 +43,19 @@ def test_create_pipeline():
     assert "2.5 см" in result
     assert "соевый" in result
     assert "180 градусов" in result
+def test_create_empty_pipeline():
+    pipeline = create_pipeline([])
+
+    result = pipeline("Курица")
+
+    assert result == "Курица"
+
+def test_pipeline_order():
+    slicer = create_slicer(3)
+    heater = create_heater(200)
+
+    pipeline = create_pipeline([slicer, heater])
+
+    result = pipeline("Картофель")
+
+    assert result == "Картофель нарезан кусочками толщиной 3 см нагрет до 200 градусов"
