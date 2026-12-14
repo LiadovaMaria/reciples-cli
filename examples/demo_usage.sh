@@ -1,15 +1,15 @@
 #!/bin/bash
 
-echo "Обработка ингредиентов"
-python main.py --mode process --verbose
+echo “Обработка ингредиентов”
+python main.py -i data/input.txt –mode process –verbose
 
-echo "Анализ ингредиентов"
-python main.py --mode analyze
+echo “Анализ ингредиентов”
+python main.py -i data/input.txt –mode analyze
 
-echo "Статистика"
-python main.py --mode stats
+echo “Статистика”
+python main.py -i data/input.txt –mode stats
 
-echo "Фильтрация ингредиентов"
-python main.py --mode process --filter курица
+echo “Фильтрация ингредиентов”
+python main.py -i data/input.txt –mode process –filter курица
 
-echo "Демонстрация завершена"
+echo “Демонстрация завершена”
