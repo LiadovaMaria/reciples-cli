@@ -15,3 +15,8 @@ venv/
 
 # Logs
 *.log
+data/app.log
+
+# Profiling
+*.prof
+*.out
