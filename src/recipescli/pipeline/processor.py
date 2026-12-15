@@ -1,3 +1,8 @@
+import logging
+
+logger = logging.getLogger("recipescli")
+
+
 class RecipeProcessor:
     def __init__(self, operations):
         self.operations = operations
@@ -6,8 +11,8 @@ class RecipeProcessor:
         result = data
         for operation in self.operations:
             result = operation(result)
-            print(f"Операция: {operation.__name__}")
-            print(f"Промежуточный результат: {result}")
+            logger.debug(f"Операция: {operation.__name__}")
+            logger.debug(f"Промежуточный результат: {result}")
         return result
 
     def __len__(self):

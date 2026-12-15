@@ -1,17 +1,20 @@
+import logging
 from functools import wraps
+
+logger = logging.getLogger("recipescli")
+
 
 def log_calls(func):
     @wraps(func)
     def wrapper(*args, **kwargs):
-        print(f"Вызов функции: {func.__name__}")
+        logger.debug(f"Вызов функции: {func.__name__}")
 
         result = func(*args, **kwargs)
-
-        print(f"Результат: {result}")
-
+        logger.debug(f"Результат: {result}")
         return result
 
     return wrapper
+
 
 def count_calls(func):
     @wraps(func)
@@ -21,8 +24,8 @@ def count_calls(func):
         return func(*args, **kwargs)
 
     wrapper.call_count = 0
-
     return wrapper
+
 
 def retry(times=3):
     def decorator(func):
@@ -31,7 +34,6 @@ def retry(times=3):
             for attempt in range(times):
                 try:
                     return func(*args, **kwargs)
-
                 except Exception:
                     if attempt == times - 1:
                         raise
