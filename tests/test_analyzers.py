@@ -31,3 +31,12 @@ def test_analyzer_history():
     analyzer(create_marinator("соевый"))
 
     assert analyzer.history() == ["slicer", "marinator"]
+def test_analyzer_str_long_text():
+    analyzer = RecipeAnalyzer("А" * 60)
+
+    assert str(analyzer) == "А" * 50 + "..."
+
+def test_analyzer_str_list():
+    analyzer = RecipeAnalyzer(["Курица", "Картофель", "Лук", "Морковь"])
+
+    assert str(analyzer) == "['Курица', 'Картофель', 'Лук']"
